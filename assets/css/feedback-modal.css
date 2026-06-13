@@ -1,0 +1,315 @@
+/* Feedback Modal System with Theme Support */
+
+/* Theme Variables */
+:root {
+    --feedback-modal-bg: #ffffff;
+    --feedback-modal-text: #212529;
+    --feedback-modal-border: rgba(0,0,0,0.1);
+    --feedback-modal-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    --feedback-warning-bg: #fff3cd;
+    --feedback-warning-border: #ffc107;
+    --feedback-warning-text: #856404;
+    --feedback-danger-bg: #f8d7da;
+    --feedback-danger-border: #dc3545;
+    --feedback-danger-text: #721c24;
+    --feedback-success-bg: #d1e7dd;
+    --feedback-success-border: #28a745;
+    --feedback-success-text: #155724;
+    --feedback-info-bg: #d1ecf1;
+    --feedback-info-border: #17a2b8;
+    --feedback-info-text: #0c5460;
+}
+
+/* Light Theme */
+[data-theme="light"] {
+    --feedback-modal-bg: #ffffff;
+    --feedback-modal-text: #212529;
+    --feedback-modal-border: rgba(0,0,0,0.1);
+    --feedback-modal-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    --feedback-warning-bg: #fff3cd;
+    --feedback-warning-border: #ffc107;
+    --feedback-warning-text: #856404;
+    --feedback-danger-bg: #f8d7da;
+    --feedback-danger-border: #dc3545;
+    --feedback-danger-text: #721c24;
+    --feedback-success-bg: #d1e7dd;
+    --feedback-success-border: #28a745;
+    --feedback-success-text: #155724;
+    --feedback-info-bg: #d1ecf1;
+    --feedback-info-border: #17a2b8;
+    --feedback-info-text: #0c5460;
+}
+
+/* Dark Theme */
+[data-theme="dark"] {
+    --feedback-modal-bg: #2d2d2d;
+    --feedback-modal-text: #e0e0e0;
+    --feedback-modal-border: rgba(255,255,255,0.1);
+    --feedback-modal-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    --feedback-warning-bg: #664d03;
+    --feedback-warning-border: #ffc107;
+    --feedback-warning-text: #ffc107;
+    --feedback-danger-bg: #58151c;
+    --feedback-danger-border: #dc3545;
+    --feedback-danger-text: #f5c6cb;
+    --feedback-success-bg: #0f5132;
+    --feedback-success-border: #28a745;
+    --feedback-success-text: #d1e7dd;
+    --feedback-info-bg: #055160;
+    --feedback-info-border: #17a2b8;
+    --feedback-info-text: #d1ecf1;
+}
+
+/* Auto Theme (System Preference) */
+@media (prefers-color-scheme: dark) {
+    [data-theme="auto"] {
+        --feedback-modal-bg: #2d2d2d;
+        --feedback-modal-text: #e0e0e0;
+        --feedback-modal-border: rgba(255,255,255,0.1);
+        --feedback-modal-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        --feedback-warning-bg: #664d03;
+        --feedback-warning-border: #ffc107;
+        --feedback-warning-text: #ffc107;
+        --feedback-danger-bg: #58151c;
+        --feedback-danger-border: #dc3545;
+        --feedback-danger-text: #f5c6cb;
+        --feedback-success-bg: #0f5132;
+        --feedback-success-border: #28a745;
+        --feedback-success-text: #d1e7dd;
+        --feedback-info-bg: #055160;
+        --feedback-info-border: #17a2b8;
+        --feedback-info-text: #d1ecf1;
+    }
+}
+
+@media (prefers-color-scheme: light) {
+    [data-theme="auto"] {
+        --feedback-modal-bg: #ffffff;
+        --feedback-modal-text: #212529;
+        --feedback-modal-border: rgba(0,0,0,0.1);
+        --feedback-modal-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        --feedback-warning-bg: #fff3cd;
+        --feedback-warning-border: #ffc107;
+        --feedback-warning-text: #856404;
+        --feedback-danger-bg: #f8d7da;
+        --feedback-danger-border: #dc3545;
+        --feedback-danger-text: #721c24;
+        --feedback-success-bg: #d1e7dd;
+        --feedback-success-border: #28a745;
+        --feedback-success-text: #155724;
+        --feedback-info-bg: #d1ecf1;
+        --feedback-info-border: #17a2b8;
+        --feedback-info-text: #0c5460;
+    }
+}
+
+/* Base Modal Styles */
+.feedback-modal {
+    z-index: 9999;
+}
+
+.feedback-modal .modal-content {
+    background: var(--feedback-modal-bg);
+    color: var(--feedback-modal-text);
+    border: 1px solid var(--feedback-modal-border);
+    box-shadow: var(--feedback-modal-shadow);
+    border-radius: 15px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.feedback-modal .modal-header {
+    background: var(--feedback-modal-bg);
+    border-bottom: 2px solid var(--feedback-modal-border);
+    padding: 1.25rem 1.5rem;
+}
+
+.feedback-modal .modal-body {
+    background: var(--feedback-modal-bg);
+    color: var(--feedback-modal-text);
+    padding: 2rem 1.5rem;
+}
+
+.feedback-modal .modal-footer {
+    background: var(--feedback-modal-bg);
+    border-top: 1px solid var(--feedback-modal-border);
+    padding: 1rem 1.5rem;
+}
+
+.feedback-modal .btn-close {
+    filter: brightness(0) invert(0.5);
+    opacity: 0.8;
+}
+
+[data-theme="dark"] .feedback-modal .btn-close,
+@media (prefers-color-scheme: dark) {
+    [data-theme="auto"] .feedback-modal .btn-close {
+        filter: brightness(0) invert(1);
+    }
+}
+
+/* Warning Modal */
+.feedback-modal.feedback-warning .modal-header {
+    background: var(--feedback-warning-bg);
+    border-bottom-color: var(--feedback-warning-border);
+    color: var(--feedback-warning-text);
+}
+
+.feedback-modal.feedback-warning .modal-body {
+    background: var(--feedback-warning-bg);
+    color: var(--feedback-warning-text);
+}
+
+.feedback-modal.feedback-warning .modal-footer {
+    background: var(--feedback-warning-bg);
+    border-top-color: var(--feedback-warning-border);
+}
+
+/* Danger/Error Modal */
+.feedback-modal.feedback-danger .modal-header {
+    background: var(--feedback-danger-bg);
+    border-bottom-color: var(--feedback-danger-border);
+    color: var(--feedback-danger-text);
+}
+
+.feedback-modal.feedback-danger .modal-body {
+    background: var(--feedback-danger-bg);
+    color: var(--feedback-danger-text);
+}
+
+.feedback-modal.feedback-danger .modal-footer {
+    background: var(--feedback-danger-bg);
+    border-top-color: var(--feedback-danger-border);
+}
+
+/* Success Modal */
+.feedback-modal.feedback-success .modal-header {
+    background: var(--feedback-success-bg);
+    border-bottom-color: var(--feedback-success-border);
+    color: var(--feedback-success-text);
+}
+
+.feedback-modal.feedback-success .modal-body {
+    background: var(--feedback-success-bg);
+    color: var(--feedback-success-text);
+}
+
+.feedback-modal.feedback-success .modal-footer {
+    background: var(--feedback-success-bg);
+    border-top-color: var(--feedback-success-border);
+}
+
+/* Info Modal */
+.feedback-modal.feedback-info .modal-header {
+    background: var(--feedback-info-bg);
+    border-bottom-color: var(--feedback-info-border);
+    color: var(--feedback-info-text);
+}
+
+.feedback-modal.feedback-info .modal-body {
+    background: var(--feedback-info-bg);
+    color: var(--feedback-info-text);
+}
+
+.feedback-modal.feedback-info .modal-footer {
+    background: var(--feedback-info-bg);
+    border-top-color: var(--feedback-info-border);
+}
+
+/* Countdown Timer Styles */
+.countdown-timer {
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1;
+    margin: 1rem 0;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.countdown-warning {
+    color: #dc3545;
+}
+
+.countdown-info {
+    color: #17a2b8;
+}
+
+/* Icon Styles */
+.feedback-icon {
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+    animation: bounce 1s ease-in-out;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Button Styles */
+.feedback-modal .btn {
+    border-radius: 8px;
+    padding: 0.6rem 1.5rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.feedback-modal .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.feedback-modal .btn:active {
+    transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+    .feedback-modal .modal-dialog {
+        margin: 0.5rem;
+    }
+    
+    .countdown-timer {
+        font-size: 2.5rem;
+    }
+    
+    .feedback-icon {
+        font-size: 3rem;
+    }
+}
+
+/* Animation for modal appearance */
+.feedback-modal.fade .modal-dialog {
+    transition: transform 0.3s ease-out;
+    transform: translate(0, -50px);
+}
+
+.feedback-modal.show .modal-dialog {
+    transform: translate(0, 0);
+}
+
+/* Backdrop */
+.feedback-modal-backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+}
+
+[data-theme="dark"] .feedback-modal-backdrop,
+@media (prefers-color-scheme: dark) {
+    [data-theme="auto"] .feedback-modal-backdrop {
+        background-color: rgba(0, 0, 0, 0.7);
+    }
+}

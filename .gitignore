@@ -1,0 +1,65 @@
+# Environment files
+.env
+.env.local
+.env.production
+
+# Database files
+*.sql
+database_export.sql
+*.db
+*.sqlite
+
+# Vendor/Dependencies
+vendor/
+node_modules/
+composer.lock
+package-lock.json
+
+# Logs
+*.log
+logs/
+error.log
+access.log
+
+# Cache files
+cache/
+tmp/
+temp/
+
+# Upload directories
+# uploads/
+# profile_pictures/
+# attachments/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Backup files
+*.bak
+*.backup
+*.old
+
+# Large files
+*.zip
+*.rar
+*.tar.gz
+*.pdf
+*.doc
+*.docx
+
+# Session files
+sessions/
+*.sess
+
+# Config files with sensitive data
+config/local.php
+config/production.php

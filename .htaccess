@@ -1,0 +1,39 @@
+# Disable Directory Listing
+Options -Indexes -MultiViews
+
+# Block common directory enumeration tools
+<RequireAll>
+    Require all granted
+    Require not env block_ua
+</RequireAll>
+
+# Block dirb, dirbuster, gobuster user agents
+SetEnvIfNoCase User-Agent "dirb" block_ua
+SetEnvIfNoCase User-Agent "dirbuster" block_ua
+SetEnvIfNoCase User-Agent "gobuster" block_ua
+SetEnvIfNoCase User-Agent "wfuzz" block_ua
+SetEnvIfNoCase User-Agent "nikto" block_ua
+
+# Rate limiting - block rapid requests
+RewriteEngine On
+RewriteCond %{HTTP:X-Forwarded-For} ^.*$
+RewriteRule ^(.*)$ - [E=CLIENT_IP:%{HTTP:X-Forwarded-For}]
+RewriteCond %{ENV:CLIENT_IP} ^$
+RewriteRule ^(.*)$ - [E=CLIENT_IP:%{REMOTE_ADDR}]
+
+# Block .git and hidden files
+RedirectMatch 404 /\..*$
+
+# Block sensitive files and directories
+<FilesMatch "\.(bak|backup|old|tmp|log|ini|conf|config|sql|env)$">
+    Require all denied
+</FilesMatch>
+
+# Block common directories
+RedirectMatch 404 ^/(config|includes|vendor|logs|database|admin|api)/?$
+
+# Return 404 for non-existent files instead of 403
+<Files *>
+    ErrorDocument 403 "Not Found"
+    ErrorDocument 404 "Not Found"
+</Files>

@@ -1,0 +1,46 @@
+RSM MEMBERSHIP SYSTEM - QUICK SETUP GUIDE
+==========================================
+
+This is a quick reference guide. For detailed instructions, see README.md
+
+STEP 1: INSTALL DEPENDENCIES
+-----------------------------
+composer install
+
+STEP 2: CREATE DATABASE
+------------------------
+mysql -u root -p
+CREATE DATABASE student_membership;
+EXIT;
+
+STEP 3: IMPORT DATABASE
+------------------------
+mysql -u root -p student_membership < database_export.sql
+
+STEP 4: CREATE .ENV FILE
+-------------------------
+Create a file named .env in the root directory with:
+
+DB_HOST=localhost
+DB_NAME=student_membership
+DB_USER=root
+DB_PASS=
+APP_ENV=development
+
+STEP 5: SET PERMISSIONS
+------------------------
+chmod 755 uploads/  (Linux/Mac)
+Or ensure uploads/ folder has write permissions (Windows)
+
+STEP 6: ACCESS APPLICATION
+---------------------------
+Open browser: http://localhost/membership_system
+
+STEP 7: LOGIN
+-------------
+Username: admin
+Password: admin123
+
+IMPORTANT: Change the admin password after first login!
+
+For more details, see README.md

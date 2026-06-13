@@ -1,0 +1,344 @@
+/* Members Management Styles */
+.members-container {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.members-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.members-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.members-table th,
+.members-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.members-table th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    color: #333;
+}
+
+.members-table tr:hover {
+    background-color: #f8f9fa;
+}
+
+.member-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.member-actions button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.edit-btn {
+    background-color: #e3f2fd;
+    color: #1976d2;
+}
+
+.edit-btn:hover {
+    background-color: #bbdefb;
+}
+
+.delete-btn {
+    background-color: #ffebee;
+    color: #d32f2f;
+}
+
+.delete-btn:hover {
+    background-color: #ffcdd2;
+}
+
+/* Search and Filter Section */
+.members-filters {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.search-box {
+    flex: 1;
+    min-width: 200px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.filter-select {
+    min-width: 150px;
+}
+
+.filter-select select {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .members-container {
+        padding: 10px;
+    }
+
+    .members-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .members-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .members-table th,
+    .members-table td {
+        padding: 8px 10px;
+        font-size: 14px;
+    }
+
+    .member-actions {
+        justify-content: flex-start;
+    }
+
+    .members-filters {
+        flex-direction: column;
+    }
+
+    .search-box,
+    .filter-select {
+        width: 100%;
+    }
+    
+    /* Card View for Mobile */
+    .members-table thead {
+        display: none;
+    }
+
+    .members-table tbody tr {
+        display: block;
+        margin-bottom: 15px;
+        border: 1px solid #eee;
+        border-radius: 8px;
+        padding: 10px;
+    }
+
+    .members-table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+    }
+
+    .members-table td:last-child {
+        border-bottom: none;
+    }
+
+    .members-table td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        margin-right: 10px;
+    }
+
+    .member-actions {
+        justify-content: flex-end;
+        margin-top: 10px;
+    }
+}
+
+/* Loading and Empty States */
+.loading-state,
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #666;
+}
+
+.loading-state i,
+.empty-state i {
+    font-size: 48px;
+    color: #ddd;
+    margin-bottom: 15px;
+}
+
+/* Pagination */
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.pagination button {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    background: white;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.pagination button:hover {
+    background-color: #f8f9fa;
+}
+
+.pagination button.active {
+    background-color: #0d6efd;
+    color: white;
+    border-color: #0d6efd;
+}
+
+.pagination button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+} 
+
+@media (max-width: 380px) {
+    .table-responsive {
+        background: transparent !important;
+        box-shadow: none !important;
+        border: 0 !important;
+        overflow-x: visible !important;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .members-table {
+        display: block;
+        white-space: normal;
+        background: transparent;
+        box-shadow: none;
+        border-radius: 0;
+    }
+    .members-table thead { 
+        display: none;
+     }
+
+    .members-table tbody tr {
+        display: block;
+        margin: 8px 0;
+        padding: 10px;
+        border: 1px solid #eee;
+        border-radius: 8px;
+        background: #fff;
+    }
+
+    .members-table td {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 6px 0;
+        font-size: 13px;
+        border-bottom: 1px solid #eee;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+    }
+    .members-table td:last-child { border-bottom: none; }
+
+    .members-table td::before {
+        content: attr(data-label);
+        flex: 0 0 44%;
+        max-width: 50%;
+        font-weight: 600;
+        margin-right: 8px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .status-badge {
+        font-size: 11px;
+        padding: 2px 6px;
+    }
+
+    .member-actions {
+        margin-top: 6px;
+        gap: 6px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+    .member-actions button {
+        width: 100%;
+        min-height: 36px;
+        padding: 6px 10px;
+        font-size: 13px;
+        justify-content: center;
+    }
+} 
+
+/* 380px: show a compact header bar and keep card layout */
+@media (max-width: 380px) {
+    /* Keep card layout */
+    .members-table { display: block; width: 100%; white-space: normal; }
+    .members-table tbody tr { display: block; margin: 8px 0; padding: 10px; border: 1px solid #eee; border-radius: 8px; background: #fff; }
+    .members-table td { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding: 6px 0; font-size: 13px; border-bottom: 1px solid #eee; word-break: break-word; overflow-wrap: anywhere; }
+    .members-table td:last-child { border-bottom: none; }
+    .members-table td::before { content: attr(data-label); flex: 0 0 44%; max-width: 50%; font-weight: 600; margin-right: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Show a slim header bar (thead) for context */
+    .members-table thead { 
+        display: block !important; 
+        position: sticky; 
+        top: 0; 
+        z-index: 2; 
+        background: #f8f9fa; 
+        border-bottom: 1px solid #e9ecef;
+    }
+    .members-table thead tr { 
+        display: flex; 
+        gap: 8px; 
+        padding: 6px 8px; 
+    }
+    .members-table thead th { 
+        flex: 1; 
+        min-width: 0;
+        font-size: 11px; 
+        line-height: 1.2; 
+        font-weight: 600; 
+        color: #333; 
+        white-space: nowrap; 
+        overflow: hidden; 
+        text-overflow: ellipsis;
+    }
+
+    /* Tighten actions/buttons to fit */
+    .member-actions { margin-top: 6px; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .member-actions button { width: 100%; min-height: 34px; padding: 6px 10px; font-size: 13px; justify-content: center; }
+
+    /* Remove wrapper visuals; avoid horizontal scroll */
+    .table-responsive { background: transparent !important; box-shadow: none !important; border: 0 !important; overflow-x: visible !important; }
+} 
