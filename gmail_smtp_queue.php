@@ -153,8 +153,8 @@ if (isset($_POST['action']) && $_POST['action'] === 'process_emails') {
         $smtp_config = [
             'host' => 'smtp.gmail.com',
             'port' => 587,
-            'username' => 'ayanokojikiyotaka444@gmail.com',
-            'password' => 'cjiekrlfamyuiiee',
+            'username' => 'example@gmail.com',
+            'password' => 'example',
             'from_name' => 'RSM Membership System'
         ];
         
